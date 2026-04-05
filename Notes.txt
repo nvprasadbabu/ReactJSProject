@@ -1,0 +1,122 @@
+================ Instructions =================
+
+To create React project, run the command -- 
+    npm create vite@latest
+Follow the instructions
+
+Go to the project folder and run ' npm run dev ' command to start the project
+
+
+======= React ========
+- React is a JavaScript library for building web and mobile user interfaces
+- React is a library not a framework
+- A framework tries to handle everything you need when building an app
+- React focuses on doing one specific thing really well
+- React is all about building user interfaces
+- React doesn't handle routing or managing complex app logic
+- React has a massive ecosystem of other libraries
+- Plug in the right tools when necessary
+- React has a component based architecture
+
+======= Components ========
+- A Component is a piece of the UI that has its own logic and appearance
+- It can be as small as a button or as large as an entire page
+- Components are reusable and can be used same Component over and over with the same or different data
+- A component is just a JavaScript function that returns some HTML describing what should appear on screen
+- Components can be nested inside other components 
+
+======= JSX ========
+// JSX is syntax extension for JavaScript that looks similar to HTML. It allows us to write HTML-like code in our JavaScript files, 
+// which is then transformed into JavaScript objects that React can understand and render to the DOM.
+// In this file, we will see how to define components using JSX and how to use them in our App component.   
+
+// React took a different approact. Instead of using the React.createElement() method to create elements, 
+// we can use JSX to write HTML-like code in our JavaScript files.
+// JSX is not a string or HTML, but it is a syntax extension for JavaScript that allows us to write HTML-like code in our JavaScript files. 
+// It is then transformed into JavaScript objects that React can understand and render to the DOM.
+
+Rule #1
+ - Every component must return a single root element, you can't return multiple elements sittings side by side
+ - They need to be wrapped in a parent container
+Rule #2
+ - Every single tag must be properly closed
+Rule #3
+ - Attribute names must be written in camelCase (ex: className)
+ - Since JSX is an extension of JavaScript, HTML Attributes that conflict with JavaScript keywords need different names
+ - And since Attributes written in JSX become keys of JavaScript objects, they need to be valid JavaScript variable names
+Rule #4
+ - You can embed JavaScript expressions directly in your markup using curly braces
+
+======= Props (Properties) ========
+ - Props are the way components talk to each other
+ - A parent component can pass data down to its children through Props
+ - They are like the arguments to a function
+ - They make components dynamic and truly reusable
+ - You pass them when you invoke a component
+ - You can access them in the component using the 'props' objects
+ - You can pass any JavaScript value, including functions, arrays, objects, and JSX
+ - Destructuring is a cleaner way to access props
+
+Props Patterns
+ - Default props
+    - The Default value is only used if the prop is missing or if you pass the undefined
+    - If you pass null or 0, the Default value won't be used
+ - Forwarding props with spread operator
+ - Passing JSX as children
+    - In HTML, you know that it is natural to nest elements inside each other
+    - In React, you can do the exact same thing with components
+    - Layouts, Cards, Modals etc
+
+======= Conditional Rendering ========
+Display the data based on conditions
+ - If statement
+ - Ternary operator (?:)
+ - AND operator (&&)
+ - Switch statement
+ - Activity component (React version 19.2)
+
+======= Hooks in React ========
+There are two main rules of Hooks: 
+    1) Only call Hooks at the top level, not inside loops, conditions, or nested functions. 
+    2) Only call Hooks from React function components or custom Hooks, not from regular JavaScript functions 
+
+---- useState Hooks -----
+ - State is a component's memory
+ - Triggers a re-render when it changes
+ - Persists between renders
+ - Components can change it
+ - with state, we can build real applications
+ - Most important hook for managing state is called 'useState'
+ - Updating the UI is a 3-phase process in state update
+   - the trigger phase  
+      -- This happens the moment you call a state setter function like setCount()
+   - the render phase   
+      -- Reacts calls the component function again
+      -- Reacts figures out which of the UI, if any, need to be updated
+      -- Re-running the function doesn't immediately change what's on the screen
+   - the commit phase
+      -- React takes the changes it calculated during the render phase and applies them to the DOM
+ 
+---- Share state summary ---------
+ - When two or more components need the same changing data, lift the state up
+ - Put the state in the closest common parent
+ - The component with useState owns the data and controls how it changes
+ - children receive the state as props
+ - Children request changes by calling setter functions passed down from the parent
+
+---- useReducer Hook -----
+ - Manages complex state logic with a reducer function; an alternative to useState. 
+ - It accepts two parameters:
+   - a reducer function ( the reducer functions itself accepts two parameters)
+      - the current state
+      - an action (Actions describe what happend)
+   - the initial state
+
+      const [state, dispatch] = useReducer(reducer, initialState)
+
+ - Based on the inputs, it returns the new state and along with it, a dispatch function
+ - can call dispatch to trigger state updates
+
+
+
+

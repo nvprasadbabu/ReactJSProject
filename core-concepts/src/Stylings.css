@@ -1,0 +1,20 @@
+
+.moduleStyle {
+    color: green;
+}
+
+.cssClass {
+    background-color: #1e8fb4;
+    padding: 10px;
+    border-left: 4px solid blue;
+}
+
+.class1 {
+    font-size: 16px;
+    margin: 5px;
+}
+
+.class2 {
+    background-color: #bd9616;
+    padding: 8px;
+}
